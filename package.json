@@ -1,0 +1,16 @@
+{
+    "name": "medipro",
+    "version": "1.0.0",
+    "description": "Sistema de gestión médica",
+    "main": "index.html",
+    "scripts": {
+      "start": "node server.js",
+      "dev": "live-server --port=3000"
+    },
+    "dependencies": {
+      "express": "^4.18.0"
+    },
+    "engines": {
+      "node": "18.x"
+    }
+  }
