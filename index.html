@@ -437,6 +437,13 @@
             box-shadow: 0 5px 15px rgba(26, 111, 176, 0.3);
         }
         
+        /* Modals */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .sidebar {
@@ -459,60 +466,59 @@
                 height: 400px;
             }
         }
-        
-        /* Login Page */
-        .login-container {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            padding: 20px;
-        }
-        
-        .login-card {
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-            padding: 40px;
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            max-width: 450px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: white;
         }
-        
-        .login-logo {
-            text-align: center;
-            margin-bottom: 30px;
-            color: var(--primary);
-        }
-        
-        .login-logo i {
-            font-size: 3rem;
-            margin-bottom: 15px;
-        }
-        
-        .login-logo h2 {
-            font-weight: 700;
-        }
-        
-        .form-control {
-            border-radius: 8px;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
             margin-bottom: 20px;
-            transition: all 0.3s;
         }
-        
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(26, 111, 176, 0.1);
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hidden sections */
+        .section-hidden {
+            display: none;
+        }
+
+        .section-active {
+            display: block;
         }
     </style>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner"></div>
+        <h3>MediPro</h3>
+        <p>Cargando sistema médico...</p>
+    </div>
+
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">
+            <a class="navbar-brand" href="#" onclick="showSection('dashboard')">
                 <i class="fas fa-heartbeat"></i>MediPro
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -526,10 +532,10 @@
                             <span>Dra. María López</span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Configuración</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showSection('profile')"><i class="fas fa-user me-2"></i>Mi Perfil</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showSection('settings')"><i class="fas fa-cog me-2"></i>Configuración</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -543,42 +549,42 @@
             <div class="col-lg-2 col-md-3 sidebar">
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a class="nav-link active" href="#">
+                        <a class="nav-link active" href="#" onclick="showSection('dashboard')">
                             <i class="fas fa-tachometer-alt"></i> Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('appointments')">
                             <i class="fas fa-calendar-alt"></i> Turnos
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('patients')">
                             <i class="fas fa-user-injured"></i> Pacientes
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('medical-records')">
                             <i class="fas fa-file-medical"></i> Historias Clínicas
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('insurance')">
                             <i class="fas fa-hand-holding-medical"></i> Obras Sociales
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('reports')">
                             <i class="fas fa-chart-bar"></i> Reportes
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('messaging')">
                             <i class="fas fa-envelope"></i> Mensajería
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
+                        <a class="nav-link" href="#" onclick="showSection('settings')">
                             <i class="fas fa-cog"></i> Configuración
                         </a>
                     </li>
@@ -587,415 +593,275 @@
 
             <!-- Main Content -->
             <div class="col-lg-10 col-md-9 main-content">
-                <!-- Dashboard Header -->
-                <div class="page-header">
-                    <h1 class="page-title">Dashboard</h1>
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-outline-primary">Hoy</button>
-                        <button type="button" class="btn btn-outline-primary">Semana</button>
-                        <button type="button" class="btn btn-outline-primary active">Mes</button>
-                        <button type="button" class="btn btn-primary">
+                
+                <!-- DASHBOARD SECTION -->
+                <div id="dashboard" class="section-active">
+                    <!-- Dashboard Header -->
+                    <div class="page-header">
+                        <h1 class="page-title">Dashboard</h1>
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-outline-primary" onclick="filterByPeriod('today')">Hoy</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="filterByPeriod('week')">Semana</button>
+                            <button type="button" class="btn btn-outline-primary active" onclick="filterByPeriod('month')">Mes</button>
+                            <button type="button" class="btn btn-primary" onclick="showNewAppointmentModal()">
+                                <i class="fas fa-plus me-1"></i> Nuevo Turno
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card dashboard-card card-primary">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title text-secondary">Turnos Hoy</h5>
+                                            <p class="stat-number text-primary" id="todayAppointments">12</p>
+                                            <p class="card-text"><small class="text-muted" id="pendingAppointments">3 pendientes de confirmación</small></p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-calendar-day card-icon text-primary"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card dashboard-card card-success">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title text-secondary">Pacientes Activos</h5>
+                                            <p class="stat-number text-success" id="activePatients">347</p>
+                                            <p class="card-text"><small class="text-muted" id="newPatients">+5 este mes</small></p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-user-injured card-icon text-success"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card dashboard-card card-warning">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title text-secondary">Consultas Mensuales</h5>
+                                            <p class="stat-number text-warning" id="monthlyConsultations">86</p>
+                                            <p class="card-text"><small class="text-muted" id="consultationGrowth">+12% vs mes anterior</small></p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-stethoscope card-icon text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card dashboard-card card-danger">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h5 class="card-title text-secondary">Recordatorios</h5>
+                                            <p class="stat-number text-danger" id="totalReminders">7</p>
+                                            <p class="card-text"><small class="text-muted" id="birthdayReminders">3 cumpleaños esta semana</small></p>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="fas fa-birthday-cake card-icon text-danger"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Tabs -->
+                    <ul class="nav nav-tabs custom-tabs mt-4" id="mainTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" onclick="showDashboardTab('calendar')">Calendario</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" onclick="showDashboardTab('recent-patients')">Pacientes Recientes</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" onclick="showDashboardTab('messages')">Mensajes Automáticos</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="mainTabsContent">
+                        <!-- Calendar Tab -->
+                        <div id="calendar-tab" class="tab-pane fade show active">
+                            <div class="calendar-container">
+                                <div class="calendar-header">
+                                    <h4 id="currentMonth">Octubre 2023</h4>
+                                    <div class="calendar-nav">
+                                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                                        <button onclick="goToToday()">Hoy</button>
+                                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <div class="calendar-grid" id="calendarGrid">
+                                    <!-- Calendar will be generated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="patient-card">
+                                        <h5 class="mb-3">Turnos de Hoy</h5>
+                                        <div class="list-group" id="todayAppointmentsList">
+                                            <!-- Appointments will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="patient-card">
+                                        <h5 class="mb-3">Acciones Rápidas</h5>
+                                        <button class="btn btn-primary w-100 mb-3" onclick="showNewAppointmentModal()">
+                                            <i class="fas fa-plus me-2"></i> Agregar Turno
+                                        </button>
+                                        <button class="btn btn-outline-primary w-100 mb-3" onclick="showNewPatientModal()">
+                                            <i class="fas fa-user-plus me-2"></i> Nuevo Paciente
+                                        </button>
+                                        <button class="btn btn-outline-primary w-100 mb-3" onclick="showReminderModal()">
+                                            <i class="fas fa-envelope me-2"></i> Enviar Recordatorio
+                                        </button>
+                                        <button class="btn btn-outline-primary w-100" onclick="printSchedule()">
+                                            <i class="fas fa-print me-2"></i> Imprimir Agenda
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Patients Tab -->
+                        <div id="recent-patients-tab" class="tab-pane fade">
+                            <div class="patient-card">
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <h5>Pacientes Recientes</h5>
+                                    <div>
+                                        <button class="btn btn-primary me-2" onclick="showNewPatientModal()">
+                                            <i class="fas fa-plus me-1"></i> Nuevo Paciente
+                                        </button>
+                                        <button class="btn btn-outline-primary" onclick="exportPatientList()">
+                                            <i class="fas fa-download me-1"></i> Exportar
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-hover" id="patientsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Paciente</th>
+                                                <th>Contacto</th>
+                                                <th>Obra Social</th>
+                                                <th>Última Visita</th>
+                                                <th>Próximo Turno</th>
+                                                <th>Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="patientsTableBody">
+                                            <!-- Patients will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Messages Tab -->
+                        <div id="messages-tab" class="tab-pane fade">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="patient-card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h5 class="mb-0">Próximos Cumpleaños</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="list-group" id="birthdaysList">
+                                                <!-- Birthdays will be loaded here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="patient-card">
+                                        <div class="card-header bg-success text-white">
+                                            <h5 class="mb-0">Recordatorios de Turnos</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="list-group" id="appointmentRemindersList">
+                                                <!-- Reminders will be loaded here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="patient-card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Configuración de Mensajes Automáticos</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="autoMessagesForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Mensaje de Cumpleaños</label>
+                                            <textarea class="form-control" rows="3" id="birthdayMessage">¡Feliz cumpleaños! Esperamos que tengas un día maravilloso. Recuerda que tu salud es importante, no dudes en contactarnos si necesitas una consulta. Saludos cordiales, Dra. María López.</textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Recordatorio de Turno (24h antes)</label>
+                                            <textarea class="form-control" rows="3" id="appointmentReminderMessage">Recordatorio: Tienes un turno programado para mañana a las [HORA]. Por favor, confirma tu asistencia respondiendo a este mensaje. Saludos, Consultorio Dra. López.</textarea>
+                                        </div>
+                                        <div class="mb-3 form-check">
+                                            <input type="checkbox" class="form-check-input" id="enableMessages" checked>
+                                            <label class="form-check-label" for="enableMessages">Activar mensajes automáticos</label>
+                                        </div>
+                                        <button type="button" class="btn btn-primary" onclick="saveMessageSettings()">Guardar Configuración</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OTHER SECTIONS (initially hidden) -->
+                <div id="appointments" class="section-hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Gestión de Turnos</h1>
+                        <button class="btn btn-primary" onclick="showNewAppointmentModal()">
                             <i class="fas fa-plus me-1"></i> Nuevo Turno
                         </button>
                     </div>
-                </div>
-
-                <!-- Stats Cards -->
-                <div class="row">
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card dashboard-card card-primary">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <div>
-                                        <h5 class="card-title text-secondary">Turnos Hoy</h5>
-                                        <p class="stat-number text-primary">12</p>
-                                        <p class="card-text"><small class="text-muted">3 pendientes de confirmación</small></p>
-                                    </div>
-                                    <div class="align-self-center">
-                                        <i class="fas fa-calendar-day card-icon text-primary"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card dashboard-card card-success">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <div>
-                                        <h5 class="card-title text-secondary">Pacientes Activos</h5>
-                                        <p class="stat-number text-success">347</p>
-                                        <p class="card-text"><small class="text-muted">+5 este mes</small></p>
-                                    </div>
-                                    <div class="align-self-center">
-                                        <i class="fas fa-user-injured card-icon text-success"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card dashboard-card card-warning">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <div>
-                                        <h5 class="card-title text-secondary">Consultas Mensuales</h5>
-                                        <p class="stat-number text-warning">86</p>
-                                        <p class="card-text"><small class="text-muted">+12% vs mes anterior</small></p>
-                                    </div>
-                                    <div class="align-self-center">
-                                        <i class="fas fa-stethoscope card-icon text-warning"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card dashboard-card card-danger">
-                            <div class="card-body">
-                                <div class="d-flex justify-content-between">
-                                    <div>
-                                        <h5 class="card-title text-secondary">Recordatorios</h5>
-                                        <p class="stat-number text-danger">7</p>
-                                        <p class="card-text"><small class="text-muted">3 cumpleaños esta semana</small></p>
-                                    </div>
-                                    <div class="align-self-center">
-                                        <i class="fas fa-birthday-cake card-icon text-danger"></i>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="patient-card">
+                        <h5>Todos los Turnos</h5>
+                        <div id="appointmentsContent">
+                            <!-- Appointments content will be loaded here -->
                         </div>
                     </div>
                 </div>
 
-                <!-- Main Content Tabs -->
-                <ul class="nav nav-tabs custom-tabs mt-4" id="mainTabs" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="calendar-tab" data-bs-toggle="tab" data-bs-target="#calendar" type="button" role="tab">Calendario</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="patients-tab" data-bs-toggle="tab" data-bs-target="#patients" type="button" role="tab">Pacientes Recientes</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages" type="button" role="tab">Mensajes Automáticos</button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="mainTabsContent">
-                    <!-- Calendar Tab -->
-                    <div class="tab-pane fade show active" id="calendar" role="tabpanel">
-                        <div class="calendar-container">
-                            <div class="calendar-header">
-                                <h4>Octubre 2023</h4>
-                                <div class="calendar-nav">
-                                    <button><i class="fas fa-chevron-left"></i></button>
-                                    <button>Hoy</button>
-                                    <button><i class="fas fa-chevron-right"></i></button>
-                                </div>
-                            </div>
-                            
-                            <div class="calendar-grid">
-                                <div class="calendar-day-header">Lun</div>
-                                <div class="calendar-day-header">Mar</div>
-                                <div class="calendar-day-header">Mié</div>
-                                <div class="calendar-day-header">Jue</div>
-                                <div class="calendar-day-header">Vie</div>
-                                <div class="calendar-day-header">Sáb</div>
-                                <div class="calendar-day-header">Dom</div>
-                                
-                                <!-- Calendar days will be generated by JavaScript -->
-                            </div>
-                        </div>
-                        
-                        <div class="row">
-                            <div class="col-md-8">
-                                <div class="patient-card">
-                                    <h5 class="mb-3">Turnos de Hoy</h5>
-                                    <div class="list-group">
-                                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://i.pravatar.cc/40?img=1" class="patient-avatar" alt="Paciente">
-                                                <div>
-                                                    <h6 class="mb-1">Juan Pérez</h6>
-                                                    <small>09:00 AM - Control de rutina</small>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-primary rounded-pill">Confirmado</span>
-                                        </div>
-                                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://i.pravatar.cc/40?img=2" class="patient-avatar" alt="Paciente">
-                                                <div>
-                                                    <h6 class="mb-1">María González</h6>
-                                                    <small>10:30 AM - Consulta general</small>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-warning rounded-pill">Pendiente</span>
-                                        </div>
-                                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://i.pravatar.cc/40?img=3" class="patient-avatar" alt="Paciente">
-                                                <div>
-                                                    <h6 class="mb-1">Carlos López</h6>
-                                                    <small>11:45 AM - Seguimiento tratamiento</small>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-primary rounded-pill">Confirmado</span>
-                                        </div>
-                                        <div class="list-group-item d-flex justify-content-between align-items-center">
-                                            <div class="d-flex align-items-center">
-                                                <img src="https://i.pravatar.cc/40?img=4" class="patient-avatar" alt="Paciente">
-                                                <div>
-                                                    <h6 class="mb-1">Ana Martínez</h6>
-                                                    <small>03:00 PM - Estudio de resultados</small>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-success rounded-pill">Completado</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-4">
-                                <div class="patient-card">
-                                    <h5 class="mb-3">Acciones Rápidas</h5>
-                                    <button class="btn btn-primary w-100 mb-3">
-                                        <i class="fas fa-plus me-2"></i> Agregar Turno
-                                    </button>
-                                    <button class="btn btn-outline-primary w-100 mb-3">
-                                        <i class="fas fa-user-plus me-2"></i> Nuevo Paciente
-                                    </button>
-                                    <button class="btn btn-outline-primary w-100 mb-3">
-                                        <i class="fas fa-envelope me-2"></i> Enviar Recordatorio
-                                    </button>
-                                    <button class="btn btn-outline-primary w-100">
-                                        <i class="fas fa-print me-2"></i> Imprimir Agenda
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                <div id="patients" class="section-hidden">
+                    <div class="page-header">
+                        <h1 class="page-title">Gestión de Pacientes</h1>
+                        <button class="btn btn-primary" onclick="showNewPatientModal()">
+                            <i class="fas fa-plus me-1"></i> Nuevo Paciente
+                        </button>
                     </div>
-                    
-                    <!-- Patients Tab -->
-                    <div class="tab-pane fade" id="patients" role="tabpanel">
-                        <div class="patient-card">
-                            <div class="d-flex justify-content-between align-items-center mb-4">
-                                <h5>Pacientes Recientes</h5>
-                                <div>
-                                    <button class="btn btn-primary me-2">
-                                        <i class="fas fa-plus me-1"></i> Nuevo Paciente
-                                    </button>
-                                    <button class="btn btn-outline-primary">
-                                        <i class="fas fa-download me-1"></i> Exportar
-                                    </button>
-                                </div>
-                            </div>
-                            
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th>Paciente</th>
-                                            <th>Contacto</th>
-                                            <th>Obra Social</th>
-                                            <th>Última Visita</th>
-                                            <th>Próximo Turno</th>
-                                            <th>Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <img src="https://i.pravatar.cc/40?img=1" class="patient-avatar" alt="Avatar">
-                                                    <div>
-                                                        <strong>Juan Pérez</strong><br>
-                                                        <small>DNI: 30.456.789</small>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                juanperez@email.com<br>
-                                                <small>+54 11 3456-7890</small>
-                                            </td>
-                                            <td><span class="badge-os">OSDE</span></td>
-                                            <td>15/09/2023</td>
-                                            <td>03/10/2023 09:00</td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-primary me-1" title="Ver"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-outline-success me-1" title="Editar"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-outline-info" title="Mensaje"><i class="fas fa-envelope"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <img src="https://i.pravatar.cc/40?img=2" class="patient-avatar" alt="Avatar">
-                                                    <div>
-                                                        <strong>María González</strong><br>
-                                                        <small>DNI: 29.123.456</small>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                mariagonzalez@email.com<br>
-                                                <small>+54 11 2345-6789</small>
-                                            </td>
-                                            <td><span class="badge-os">Swiss Medical</span></td>
-                                            <td>20/09/2023</td>
-                                            <td>04/10/2023 10:30</td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-primary me-1" title="Ver"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-outline-success me-1" title="Editar"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-outline-info" title="Mensaje"><i class="fas fa-envelope"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <img src="https://i.pravatar.cc/40?img=3" class="patient-avatar" alt="Avatar">
-                                                    <div>
-                                                        <strong>Carlos López</strong><br>
-                                                        <small>DNI: 25.789.123</small>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                carloslopez@email.com<br>
-                                                <small>+54 11 4567-8901</small>
-                                            </td>
-                                            <td><span class="badge-os">Galeno</span></td>
-                                            <td>22/09/2023</td>
-                                            <td>04/10/2023 11:45</td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-primary me-1" title="Ver"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-outline-success me-1" title="Editar"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-outline-info" title="Mensaje"><i class="fas fa-envelope"></i></button>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="d-flex align-items-center">
-                                                    <img src="https://i.pravatar.cc/40?img=4" class="patient-avatar" alt="Avatar">
-                                                    <div>
-                                                        <strong>Ana Martínez</strong><br>
-                                                        <small>DNI: 32.456.789</small>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>
-                                                anamartinez@email.com<br>
-                                                <small>+54 11 5678-9012</small>
-                                            </td>
-                                            <td><span class="badge-os">OSDE</span></td>
-                                            <td>25/09/2023</td>
-                                            <td>03/10/2023 15:00</td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-primary me-1" title="Ver"><i class="fas fa-eye"></i></button>
-                                                <button class="btn btn-sm btn-outline-success me-1" title="Editar"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-sm btn-outline-info" title="Mensaje"><i class="fas fa-envelope"></i></button>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Messages Tab -->
-                    <div class="tab-pane fade" id="messages" role="tabpanel">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="patient-card">
-                                    <div class="card-header bg-primary text-white">
-                                        <h5 class="mb-0">Próximos Cumpleaños</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="list-group">
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">Juan Pérez</h6>
-                                                    <small>Cumpleaños: 05/10/2023</small>
-                                                </div>
-                                                <span class="badge bg-warning rounded-pill">Programado</span>
-                                            </div>
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">María González</h6>
-                                                    <small>Cumpleaños: 08/10/2023</small>
-                                                </div>
-                                                <span class="badge bg-warning rounded-pill">Programado</span>
-                                            </div>
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">Carlos López</h6>
-                                                    <small>Cumpleaños: 12/10/2023</small>
-                                                </div>
-                                                <span class="badge bg-warning rounded-pill">Programado</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <div class="patient-card">
-                                    <div class="card-header bg-success text-white">
-                                        <h5 class="mb-0">Recordatorios de Turnos</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="list-group">
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">Ana Martínez</h6>
-                                                    <small>Turno: 03/10/2023 15:00</small>
-                                                </div>
-                                                <span class="badge bg-success rounded-pill">Enviado</span>
-                                            </div>
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">Juan Pérez</h6>
-                                                    <small>Turno: 03/10/2023 09:00</small>
-                                                </div>
-                                                <span class="badge bg-success rounded-pill">Enviado</span>
-                                            </div>
-                                            <div class="list-group-item d-flex justify-content-between align-items-center">
-                                                <div>
-                                                    <h6 class="mb-1">María González</h6>
-                                                    <small>Turno: 04/10/2023 10:30</small>
-                                                </div>
-                                                <span class="badge bg-warning rounded-pill">Programado</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="patient-card">
-                            <div class="card-header">
-                                <h5 class="mb-0">Configuración de Mensajes Automáticos</h5>
-                            </div>
-                            <div class="card-body">
-                                <form>
-                                    <div class="mb-3">
-                                        <label class="form-label">Mensaje de Cumpleaños</label>
-                                        <textarea class="form-control" rows="3">¡Feliz cumpleaños! Esperamos que tengas un día maravilloso. Recuerda que tu salud es importante, no dudes en contactarnos si necesitas una consulta. Saludos cordiales, Dra. María López.</textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label">Recordatorio de Turno (24h antes)</label>
-                                        <textarea class="form-control" rows="3">Recordatorio: Tienes un turno programado para mañana a las [HORA]. Por favor, confirma tu asistencia respondiendo a este mensaje. Saludos, Consultorio Dra. López.</textarea>
-                                    </div>
-                                    <div class="mb-3 form-check">
-                                        <input type="checkbox" class="form-check-input" id="enableMessages" checked>
-                                        <label class="form-check-label" for="enableMessages">Activar mensajes automáticos</label>
-                                    </div>
-                                    <button type="submit" class="btn btn-primary">Guardar Configuración</button>
-                                </form>
-                            </div>
+                    <div class="patient-card">
+                        <h5>Lista de Pacientes</h5>
+                        <div id="patientsContent">
+                            <!-- Patients content will be loaded here -->
                         </div>
                     </div>
                 </div>
+
+                <!-- Add more sections for other menu items -->
+
             </div>
         </div>
     </div>
@@ -1037,22 +903,107 @@
         </div>
     </div>
 
+    <!-- Modals will be added here -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Calendar generation
+        // ===== NAVIGATION SYSTEM =====
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.main-content > div').forEach(section => {
+                section.classList.remove('section-active');
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('section-hidden');
+            document.getElementById(sectionId).classList.add('section-active');
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Load section content
+            loadSectionContent(sectionId);
+        }
+
+        function loadSectionContent(sectionId) {
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'appointments':
+                    loadAppointments();
+                    break;
+                case 'patients':
+                    loadPatients();
+                    break;
+                // Add more cases for other sections
+            }
+        }
+
+        // ===== DASHBOARD FUNCTIONS =====
+        function loadDashboard() {
+            generateCalendar();
+            loadTodayAppointments();
+            loadRecentPatients();
+            loadBirthdays();
+            loadReminders();
+        }
+
+        function showDashboardTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('#mainTabsContent > div').forEach(tab => {
+                tab.classList.remove('show', 'active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId + '-tab').classList.add('show', 'active');
+            
+            // Update tab buttons
+            document.querySelectorAll('#mainTabs .nav-link').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function filterByPeriod(period) {
+            // Update button states
+            document.querySelectorAll('#dashboard .btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Here you would filter data based on period
+            console.log('Filtering by:', period);
+        }
+
+        // ===== CALENDAR FUNCTIONS =====
         function generateCalendar() {
-            const calendarGrid = document.querySelector('.calendar-grid');
+            const calendarGrid = document.getElementById('calendarGrid');
             const daysOfWeek = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
             
-            // Clear existing days (except headers)
-            while (calendarGrid.children.length > 7) {
-                calendarGrid.removeChild(calendarGrid.lastChild);
-            }
+            // Clear existing days
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            daysOfWeek.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'calendar-day-header';
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
             
             // Get current date
             const now = new Date();
             const year = now.getFullYear();
             const month = now.getMonth();
+            
+            // Update month display
+            document.getElementById('currentMonth').textContent = 
+                now.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
             
             // First day of the month
             const firstDay = new Date(year, month, 1);
@@ -1063,13 +1014,10 @@
             const prevLastDay = new Date(year, month, 0).getDate();
             const firstDayIndex = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
             
-            // Days in next month to show
-            const nextDays = 7 - lastDay.getDay();
-            
             // Generate previous month days
             for (let x = firstDayIndex; x > 0; x--) {
                 const dayElement = document.createElement('div');
-                dayElement.classList.add('calendar-day', 'other-month');
+                dayElement.className = 'calendar-day other-month';
                 dayElement.textContent = prevLastDay - x + 1;
                 calendarGrid.appendChild(dayElement);
             }
@@ -1077,7 +1025,8 @@
             // Generate current month days
             for (let i = 1; i <= lastDay.getDate(); i++) {
                 const dayElement = document.createElement('div');
-                dayElement.classList.add('calendar-day');
+                dayElement.className = 'calendar-day';
+                dayElement.innerHTML = i;
                 
                 // Check if today
                 if (i === now.getDate() && month === now.getMonth()) {
@@ -1089,25 +1038,146 @@
                     dayElement.classList.add('has-appointment');
                     const appointmentCount = Math.floor(Math.random() * 3) + 1;
                     const countElement = document.createElement('div');
-                    countElement.classList.add('appointment-count');
+                    countElement.className = 'appointment-count';
                     countElement.textContent = appointmentCount;
                     dayElement.appendChild(countElement);
                 }
                 
-                dayElement.textContent = i;
-                calendarGrid.appendChild(dayElement);
-            }
-            
-            // Generate next month days
-            for (let j = 1; j <= nextDays; j++) {
-                const dayElement = document.createElement('div');
-                dayElement.classList.add('calendar-day', 'other-month');
-                dayElement.textContent = j;
+                // Add click event
+                dayElement.onclick = () => showDayAppointments(i, month + 1, year);
+                
                 calendarGrid.appendChild(dayElement);
             }
         }
-        
-        // Chatbot functionality
+
+        function changeMonth(direction) {
+            // This would change the calendar month
+            console.log('Changing month by:', direction);
+            generateCalendar(); // Regenerate for demo
+        }
+
+        function goToToday() {
+            generateCalendar();
+        }
+
+        function showDayAppointments(day, month, year) {
+            alert(`Turnos del ${day}/${month}/${year}\n\nFunción en desarrollo...`);
+        }
+
+        // ===== DATA LOADING FUNCTIONS =====
+        function loadTodayAppointments() {
+            const appointments = [
+                { name: 'Juan Pérez', time: '09:00 AM', type: 'Control de rutina', status: 'confirmado' },
+                { name: 'María González', time: '10:30 AM', type: 'Consulta general', status: 'pendiente' },
+                { name: 'Carlos López', time: '11:45 AM', type: 'Seguimiento tratamiento', status: 'confirmado' },
+                { name: 'Ana Martínez', time: '03:00 PM', type: 'Estudio de resultados', status: 'completado' }
+            ];
+            
+            const container = document.getElementById('todayAppointmentsList');
+            container.innerHTML = appointments.map(apt => `
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <img src="https://i.pravatar.cc/40?img=${Math.floor(Math.random() * 10) + 1}" class="patient-avatar" alt="Paciente">
+                        <div>
+                            <h6 class="mb-1">${apt.name}</h6>
+                            <small>${apt.time} - ${apt.type}</small>
+                        </div>
+                    </div>
+                    <span class="badge bg-${apt.status === 'confirmado' ? 'primary' : apt.status === 'pendiente' ? 'warning' : 'success'} rounded-pill">
+                        ${apt.status}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function loadRecentPatients() {
+            const patients = [
+                { name: 'Juan Pérez', email: 'juanperez@email.com', phone: '+54 11 3456-7890', insurance: 'OSDE', lastVisit: '15/09/2023', nextAppointment: '03/10/2023 09:00' },
+                { name: 'María González', email: 'mariagonzalez@email.com', phone: '+54 11 2345-6789', insurance: 'Swiss Medical', lastVisit: '20/09/2023', nextAppointment: '04/10/2023 10:30' },
+                { name: 'Carlos López', email: 'carloslopez@email.com', phone: '+54 11 4567-8901', insurance: 'Galeno', lastVisit: '22/09/2023', nextAppointment: '04/10/2023 11:45' },
+                { name: 'Ana Martínez', email: 'anamartinez@email.com', phone: '+54 11 5678-9012', insurance: 'OSDE', lastVisit: '25/09/2023', nextAppointment: '03/10/2023 15:00' }
+            ];
+            
+            const container = document.getElementById('patientsTableBody');
+            container.innerHTML = patients.map((patient, index) => `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="https://i.pravatar.cc/40?img=${index + 1}" class="patient-avatar" alt="Avatar">
+                            <div>
+                                <strong>${patient.name}</strong><br>
+                                <small>DNI: ${30 + index}.${456 + index}.${789 + index}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        ${patient.email}<br>
+                        <small>${patient.phone}</small>
+                    </td>
+                    <td><span class="badge-os">${patient.insurance}</span></td>
+                    <td>${patient.lastVisit}</td>
+                    <td>${patient.nextAppointment}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" title="Ver" onclick="viewPatient(${index})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-sm btn-outline-success me-1" title="Editar" onclick="editPatient(${index})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-sm btn-outline-info" title="Mensaje" onclick="messagePatient(${index})"><i class="fas fa-envelope"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadBirthdays() {
+            const birthdays = [
+                { name: 'Juan Pérez', date: '05/10/2023', status: 'Programado' },
+                { name: 'María González', date: '08/10/2023', status: 'Programado' },
+                { name: 'Carlos López', date: '12/10/2023', status: 'Programado' }
+            ];
+            
+            const container = document.getElementById('birthdaysList');
+            container.innerHTML = birthdays.map(bday => `
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">${bday.name}</h6>
+                        <small>Cumpleaños: ${bday.date}</small>
+                    </div>
+                    <span class="badge bg-warning rounded-pill">${bday.status}</span>
+                </div>
+            `).join('');
+        }
+
+        function loadReminders() {
+            const reminders = [
+                { name: 'Ana Martínez', appointment: '03/10/2023 15:00', status: 'Enviado' },
+                { name: 'Juan Pérez', appointment: '03/10/2023 09:00', status: 'Enviado' },
+                { name: 'María González', appointment: '04/10/2023 10:30', status: 'Programado' }
+            ];
+            
+            const container = document.getElementById('appointmentRemindersList');
+            container.innerHTML = reminders.map(reminder => `
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-1">${reminder.name}</h6>
+                        <small>Turno: ${reminder.appointment}</small>
+                    </div>
+                    <span class="badge bg-${reminder.status === 'Enviado' ? 'success' : 'warning'} rounded-pill">${reminder.status}</span>
+                </div>
+            `).join('');
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function showNewAppointmentModal() {
+            alert('Modal de nuevo turno - Función en desarrollo...');
+        }
+
+        function showNewPatientModal() {
+            alert('Modal de nuevo paciente - Función en desarrollo...');
+        }
+
+        function showReminderModal() {
+            alert('Modal de recordatorio - Función en desarrollo...');
+        }
+
+        // ===== CHATBOT FUNCTIONS =====
         document.getElementById('chatbotToggle').addEventListener('click', function() {
             const chatbotWindow = document.getElementById('chatbotWindow');
             chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
@@ -1168,11 +1238,38 @@
                 }, 1000);
             }
         }
-        
-        // Initialize the application
+
+        // ===== UTILITY FUNCTIONS =====
+        function printSchedule() {
+            window.print();
+        }
+
+        function exportPatientList() {
+            alert('Exportando lista de pacientes...');
+        }
+
+        function saveMessageSettings() {
+            alert('Configuración guardada correctamente!');
+        }
+
+        function logout() {
+            if (confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+                alert('Sesión cerrada. Redirigiendo al login...');
+                // Here you would redirect to login page
+            }
+        }
+
+        // ===== INITIALIZATION =====
         document.addEventListener('DOMContentLoaded', function() {
-            generateCalendar();
-            console.log('Sistema MediPro cargado correctamente');
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 2000);
+            
+            // Initialize the application
+            loadDashboard();
+            
+            console.log('MediPro sistema médico cargado correctamente');
         });
     </script>
 </body>
